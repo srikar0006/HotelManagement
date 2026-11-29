@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: fonts, brand colours, animations ---------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  /* Deep navy "ink" for text and the sidebar, warm gold for accents. */
+  --color-ink-950: #0a1322;
+  --color-ink-900: #0f1b2d;
+  --color-ink-800: #16263d;
+  --color-ink-700: #1f3452;
+  --color-ink-600: #2c4870;
+  --color-gold-200: #f7e8c6;
+  --color-gold-300: #f0d69c;
+  --color-gold-400: #e5bf6e;
+  --color-gold-500: #d4a853;
+  --color-gold-600: #b8893a;
+
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+/* ---------- Page-wide defaults ---------- */
+@layer base {
+  body {
+    @apply min-h-screen font-sans text-ink-900 antialiased;
+    background:
+      radial-gradient(at 0% 0%, #fbf1dc 0, transparent 45%),
+      radial-gradient(at 100% 0%, #e4ebf8 0, transparent 50%),
+      radial-gradient(at 100% 100%, #f3ecf9 0, transparent 45%),
+      #f5f6fa;
+    background-attachment: fixed;
+  }
+  table thead th {
+    @apply px-4 py-3 text-left text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  table tbody td {
+    @apply px-4 py-3;
+  }
+  /* Playfair's default "old-style" digits make 301 look like 3o1; use lining digits instead. */
+  .font-display {
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    @apply bg-gold-300 text-ink-900;
+  }
+}
+
+/* ---------- Reusable building blocks (used through src/ui.js) ---------- */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/70 bg-white/80 p-5 shadow-[0_8px_30px_rgba(15,27,45,0.06)] backdrop-blur-md;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,27,45,0.12)];
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-gold-400 to-gold-600
+      px-5 py-2.5 font-semibold text-ink-900 shadow-lg shadow-gold-500/30 transition duration-200
+      hover:-translate-y-0.5 hover:shadow-xl hover:shadow-gold-500/40 active:translate-y-0
+      disabled:cursor-not-allowed disabled:from-slate-200 disabled:to-slate-300 disabled:text-slate-500 disabled:shadow-none disabled:hover:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm
+      font-medium text-ink-800 shadow-sm transition hover:border-gold-400 hover:bg-gold-200/30
+      disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-ink-900 shadow-sm outline-none transition
+      placeholder:text-slate-400 focus:border-gold-500 focus:ring-4 focus:ring-gold-300/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+}
